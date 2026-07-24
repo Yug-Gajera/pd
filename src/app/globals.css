@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
+/*
+  pd. — personal daily ledger
+  Dark-only by design: warm ink background, warm off-white text,
+  a single amber accent. Numbers are always mono.
+*/
+
+@theme {
+  --color-*: initial;
+
+  /* surfaces */
+  --color-ink: #121114;
+  --color-surface: #1a191d;
+  --color-raised: #232127;
+  --color-border: #2b2930;
+  --color-border-strong: #3a3740;
+
+  /* text */
+  --color-fg: #ede9e1;
+  --color-muted: #9b96a1;
+  --color-faint: #6b6772;
+
+  /* accent + status */
+  --color-amber: #e5a13d;
+  --color-amber-soft: #e5a13d1f;
+  --color-good: #8fbb7b;
+  --color-good-soft: #8fbb7b1f;
+  --color-danger: #d96c5f;
+  --color-danger-soft: #d96c5f1f;
+
+  /* type */
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--color-amber);
+  color: var(--color-ink);
+}
+
+/* visible keyboard focus, quiet mouse focus */
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
